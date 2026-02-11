@@ -1,0 +1,20 @@
+% Подключение файла с настройками и подключенными пакетами
+\input{settings/preamble.tex}
+
+\begin{document}
+
+% Включение титульного листа
+\includepdf[pages={1-5}]{./extra/Title.pdf}
+
+% Аннотация, Содержание, Введение
+\input{chapters/introduction.tex}
+\input{chapters/section_one/section_one.tex}
+\input{chapters/section_two/section_two.tex}
+\input{chapters/section_free/section_free.tex}
+\input{chapters/conclusion.tex}
+\input{chapters/list_of_sources_used.tex}
+\input{chapters/applicationA.tex}
+\input{chapters/applicationB.tex}
+\input{chapters/applicationV.tex}
+\input{chapters/applicationG.tex}
+\end{document}

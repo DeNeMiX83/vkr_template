@@ -1,0 +1,176 @@
+\documentclass[a4paper,14pt,oneside]{extreport}
+
+% ---------------- Класс, язык, шрифт -----------------
+\usepackage{polyglossia}
+\emergencystretch=3em
+\setmainlanguage{russian}
+\setotherlanguage{english}
+\addto\captionsrussian{\renewcommand{\contentsname}{СОДЕРЖАНИЕ}}
+\usepackage[autostyle=true]{csquotes}
+
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\newfontfamily\cyrillicfont{Times New Roman}
+\newfontfamily\cyrillicfontttt{TeX Gyre Cursor}[Script=Cyrillic,Scale=MatchLowercase] % Моноширинный для кириллицы
+\setmonofont{TeX Gyre Cursor}[Scale=MatchLowercase] % Устанавливаем его по умолчанию
+\usepackage{url} 
+
+% \newfontfamily\cyrillicfonttt{Courier New}[Script=Cyrillic,Scale=MatchLowercase]
+% \setmonofont{Courier New}[Scale=MatchLowercase]
+
+% ---------------- Поля, абзац, интервал --------------
+\usepackage[left=30mm,right=15mm,top=20mm,bottom=20mm]{geometry}
+\setlength{\parindent}{1.25cm}
+\usepackage[onehalfspacing]{setspace}
+
+\clubpenalty        = 10000  % запрет сирот
+\widowpenalty       = 10000  % запрет вдов
+\displaywidowpenalty= 10000
+\brokenpenalty      = 10000  % запрет разрыва заголовков
+
+% ---------------- Головки/колонтитулы ----------------
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+
+% % Убрана команда TikZ для номера страницы, т.к. fancyhdr уже настроен
+% \usepackage{tikz}
+% \newcommand{\overlaypagenumber}{
+%   \begin{tikzpicture}[remember picture,overlay]
+%     \node at (current page.south) [xshift=0.8cm, yshift=1.0cm] {\thepage};
+%   \end{tikzpicture}}
+
+% ---------------- ГОСТ‑заголовки 14pt ---------------
+\usepackage{titlesec}
+
+\titleformat{\chapter}[block]
+  {\filcenter\bfseries\normalsize}
+  {\thechapter}
+  {0.4em}
+  {\MakeUppercase}
+
+\titleformat{\section}[block]
+  {\bfseries\normalsize}
+  {\thesection}
+  {0.4em}
+  {}
+
+\titleformat{\subsection}[block]
+  {\normalfont\normalsize}
+  {\thesubsection}
+  {0.4em}
+  {}
+
+\titlespacing*{\chapter}{0mm}{-4mm}{5mm}
+\titlespacing*{\section}{12.5mm}{5.6mm}{2.8mm}
+\titlespacing*{\subsection}{12.5mm}{5.6mm}{2.8mm}
+
+% ---------------- Оглавление -------------------------
+\usepackage{tocloft}
+
+% заголовок «СОДЕРЖАНИЕ»
+\renewcommand{\cfttoctitlefont}{\hfill\bfseries\normalsize\selectfont}
+\setlength{\cftbeforetoctitleskip}{0pt}
+\setlength{\cftaftertoctitleskip}{14pt}
+\renewcommand{\cftaftertoctitle}{\hfill\mbox{}}
+
+% ШРИФТЫ строк оглавления (убираем bold)
+\renewcommand{\cftchapfont}{\normalfont}
+\renewcommand{\cftchappagefont}{\normalfont}
+\renewcommand{\cftsecfont}{\normalfont}
+\renewcommand{\cftsecpagefont}{\normalfont}
+\renewcommand{\cftsubsecfont}{\normalfont}
+\renewcommand{\cftsubsecpagefont}{\normalfont}
+
+% точки‑лидеры у всех уровней
+\renewcommand{\cftchapdotsep}{\cftdotsep}
+
+% выравнивания / ширины номеров
+\setlength{\cftchapindent}{0pt}
+\setlength{\cftsecindent}{12pt}
+\setlength{\cftsubsecindent}{12pt}% Это значение было 12pt, возможно, нужно увеличить для подразделов, если они появятся
+\setlength{\cftchapnumwidth}{1em}
+\setlength{\cftsecnumwidth}{1.5em}
+\setlength{\cftsubsecnumwidth}{0em}% У тебя глубина 1, это не используется, но если поменяешь - настрой
+
+% плотность по вертикали
+\setlength{\cftbeforechapskip}{0pt}
+\setlength{\cftbeforesecskip}{0pt}
+\setlength{\cftbeforesubsecskip}{0pt}
+\setlength{\cftparskip}{0pt}
+
+% выводим до первого уровня (разделы)
+\setcounter{tocdepth}{1}
+
+% ---------------- Графика, таблицы, коды -------------
+\usepackage{graphicx,float,pdfpages}
+\usepackage[figurename=Рисунок,font=normal,labelsep=period]{caption} % labelsep=period уже был
+\usepackage{array,tabularx,dcolumn,multirow}
+\newcommand{\PreserveBackslash}[1]{\let\temp\\#1\let\\\temp}
+\newcolumntype{C}[1]{>{\PreserveBackslash\centering}p{#1}}
+
+\usepackage{bm,amsmath,amssymb}
+\usepackage{listings} % Пакет для листингов
+\usepackage[table]{xcolor} % Пакет xcolor ДОЛЖЕН быть до listingsutf8, если он используется
+\usepackage{listingsutf8} % Для поддержки UTF8 в листингах
+\usepackage{adjustbox}
+
+\lstdefinelanguage{docker-compose}{
+  keywords={image, environment, ports, container_name, ports, volumes, links},
+  keywordstyle=\color{blue}\bfseries,
+  identifierstyle=\color{black},
+  sensitive=false,
+  comment=[l]{\#},
+  commentstyle=\color{purple}\ttfamily,
+  stringstyle=\color{red}\ttfamily,
+  morestring=[b]',
+  morestring=[b]"
+}
+
+% --- НОВЫЙ стиль для листингов (простой, как на картинке) ---
+\lstdefinestyle{mystyle_plain}{
+    backgroundcolor={},
+    commentstyle=\color{black},
+    keywordstyle=\color{black},
+    stringstyle=\color{black},
+    basicstyle=\small\ttfamily,
+    numbers=none,
+    frame=single,
+    rulecolor=\color{black},
+    breaklines=true,
+    breakatwhitespace=false,
+    keepspaces=true,
+    showspaces=false,
+    showstringspaces=false,
+    showtabs=false,
+    tabsize=2
+}
+
+\lstset{style=mystyle_plain, extendedchars=\true}
+
+
+% подписи «Таблица 1 — Название» / «Рисунок 1 –»
+\DeclareCaptionLabelFormat{dash}{#1~#2~— }          % длинное тире
+\captionsetup[table]{labelformat=dash,justification=raggedright,
+                     singlelinecheck=false,labelsep=none}
+\DeclareCaptionLabelFormat{figdash}{Рисунок~#2~– } % Исправлено тире на короткое по примеру
+\captionsetup[figure]{labelformat=figdash,labelsep=none,
+                      justification=raggedright} % Убрано центрирование, если нужно по левому краю
+
+% ---------------- Ссылки и прочее --------------------
+\usepackage{hyperref}
+\hypersetup{hidelinks}
+\usepackage{cite}
+\usepackage{afterpage} % color уже подключен выше
+% \usepackage{epstopdf} % Обычно не нужен с LuaLaTeX/XeLaTeX
+\usepackage{enumitem}
+
+% ---------------- Векторы жирным --------------------
+\let\vec=\mathbf
+
+\counterwithout{figure}{chapter} % Отвязывает нумерацию рисунков от глав
+\counterwithout{table}{chapter}  % Если нужно, то же самое для таблиц
+
+\usepackage{titletoc}

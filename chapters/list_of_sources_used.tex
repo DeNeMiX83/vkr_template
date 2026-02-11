@@ -1,0 +1,16 @@
+\renewcommand{\bibname}{СПИСОК ЛИТЕРАТУРЫ} 
+\addcontentsline{toc}{chapter}{СПИСОК ЛИТЕРАТУРЫ}
+
+\makeatletter
+\renewcommand{\@biblabel}[1]{#1.}
+\makeatother
+
+\begin{thebibliography}{99}
+\setlength{\leftmargin}{10pt}      % Убираем отступ всего списка
+\setlength{\labelwidth}{-3em}      % Ширина места для номера
+\setlength{\itemindent}{0pt}       % Убираем отступ элемента
+\setlength{\itemsep}{0pt}          % Убираем промежутки между элементами
+\setlength{\parskip}{0pt}          % Убираем промежутки между абзацами
+\setlength{\parsep}{0pt}           % Убираем промежутки внутри элементов
+    \bibitem{design_usecases_24} Онокой, Л. С. Проектирование информационных систем 
+\end{thebibliography}
